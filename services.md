@@ -13,3 +13,10 @@ It will provide the user with the login steps to use PyFaaS for modelling.
 from pyfaas.faas import login
 login()
 ```
+
+---
+
+## services.get_device_code()
+**function <span style="color:orange">get_device_code</span>()**
+
+Performs the login flow to allow a user to utilise the APIs from the 4casthub environment.
