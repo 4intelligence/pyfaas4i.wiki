@@ -54,3 +54,6 @@ For examples of usage, refer to this [notebook](https://github.com/4intelligence
 Function that will install the following required R packages to use the *from_rds* method of the **forecast** class.
 
 Required R packages are: dplyr, jsonlite, lmtest, broom, randomForest, caret.
+
+
+ 
