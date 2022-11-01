@@ -4,6 +4,6 @@
 
 # Documentation
 
-* [faas submodule](https://github.com/4intelligence/pyfaas/wiki/faas)
+* [faas submodule](https://github.com/4intelligence/pyfaas4i/wiki/faas)
 
-* [forecastpack submodule](https://github.com/4intelligence/pyfaas/wiki/forecastpack)
+* [forecastpack submodule](https://github.com/4intelligence/pyfaas4i/wiki/forecastpack)
