@@ -64,7 +64,7 @@ Sends a request to 4intelligence's Forecast as a Service (FaaS) validation API.
 
 - **project_name: str**
 
-    Name of the project defined by the user
+    Name of the project defined by the user, that should be at most 50 characters long
 
 **Returns**: 
     API return code, and errors and/or warnings if any were found.
@@ -135,7 +135,7 @@ Sends a request to 4intelligence's Forecast as a Service (FaaS) for modeling.
 
 - **project_name: str**
 
-    Name of the project defined by the user
+    Name of the project defined by the user, that should be at most 50 characters long
 
 - **skip_validation: bool**
 
@@ -181,19 +181,22 @@ The following table provides the meaning of each error code returned when callin
 |     025     | There are too many missing values in every row                                                        | Data frames with less missing values per row                                                                                                                                                                                                                                                                                                                         |
 |     026     | n_steps and n_windows cover more than 50% of the size of your data                                    | [(n_steps + n_windows - 1) / nrows_training] < 0.5                                                                                                                                                                                                                                                                                                                   |
 |     027     | Select at least one method for feature selection (set it as TRUE)                                     | corr = TRUE; lasso = TRUE; rf = TRUE                                                                                                                                                                                                                                                                                                                                 |
-
+|     028     | Lags defined in 'lags' must be numeric, greater than 0 and integers                                                               | Numeric values such as 1, 2, 3, ...                                                                                                                                                                                                                                                                                                       |
+|     029     | Invalid variable name       | Variable name conflicts with lag variable (starts with 'l' and lag number) chosen by user.                                                                                                                                                                                                    |
+|     030     | Multiple data frequency       | Datasets in data_list contain more than 1 frequency                                                                                                                                                                                                    |
+|     031     | Exclusion with single element       | At least one group of exclusion contain only one element                                                                                                                                                                                                    |
 
 # Utility Functions
 
 
 ## faas.download_zip()
-**function <span style="color:orange">download_zip</span>.(project_name, path, filename, verbose)**
+**function <span style="color:orange">download_zip</span>.(project_id, path, filename, verbose)**
 
 Makes a request and downloads all files from a project created in FaaS Modelling or Model Update.
 
 **Parameters**
 
-- **project_name: str:**
+- **project_id: str:**
 
     id of the project to be downloaded - must have been concluded
 - **path: str**
