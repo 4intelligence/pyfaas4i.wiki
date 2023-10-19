@@ -1,5 +1,7 @@
 # Modelling Calls
 
+Scale modeling performs an exhaustive search for best models in time series data, providing information about the fit of the best models, their cross-validation accuracy measures, and many other outputs that are usually of interest. Using the API to send the request allows for multiple requests at once, however, all datasets must contain data with the same frequency.
+
 ## faas.validate_models()
 **function <span style="color:orange">validate_models</span>.(data_list, date_variable, date_format, model_spec, project_name)**
 
@@ -59,8 +61,11 @@ Sends a request to 4intelligence's Forecast as a Service (FaaS) validation API.
 
     - lags (Optional): defines dictionary of lags of explanatory variables to be tested in dataset. For example, if you wish to apply lags 1, 2 and 3 to the explanatory variables 'x1' and 'x2' from your dataset, this parameter should be specified as lags = {"x1": [1,2,3], "x2": [1,2,3]}. However, if you wish to test lags 1, 2 and 3 for all explanatory variables in the dataset(s), you can define as lags = {"all": [1,2,3]}. If, for example the user defines lags = {"all": [1,2,3], "x1": [1,2,3,4,5,6]}, lags 1, 2 and 3 will be applied to all explanatory variables, except for 'x1', which lags 1 through 6 will be tested. The default is lags = {}.
 
-    - allowdrift (Optional): if True, drift terms are considered in arima models;
+    - allowdrift (Optional): if True, drift terms are considered in arima models; A logical parameter: True or False (Default: True).
         - Can be set to True or False.
+
+    - user_model (Optional): defines one or more models that should be included in the available models. Besides these variables, any variable that is added to regular modeling will also be in the models created from user_model. It is also possible to include a lagged variable (if defined in lags) among the variables in user_model.
+
 
 - **project_name: str**
 
@@ -170,7 +175,7 @@ The following table provides the meaning of each error code returned when callin
 |     014     | You have inserted an invalid option                                                                   | AIC, BIC                                                                                                                                                                                                                                                                                                                                                             |
 |     015     | You have inserted an invalid option                                                                   | mean, median                                                                                                                                                                                                                                                                                                                                                         |
 |     016     | You have inserted a non-list object                                                                   | A list object                                                                                                                                                                                                                                                                                                                                                        |
-|     017     | Some/all invalid variable(s) in exclusions                                                            | Variables that exist in your dataset or list()                                                                                                                                                                                                                                                                                                                       |
+|     017     | Some/all invalid variable(s) in exclusions, lags or user_model                                                            | Variables that exist in your dataset or list()                                                                                                                                                                                                                                                                                                                       |
 |     018     | Variables inside exclusions must be unique                                                            | Unique names of variables that exist in your dataset                                                                                                                                                                                                                                                                                                                 |
 |     019     | Some/all invalid variable(s) in golden_variables                                                      | Variables that exist in your dataset or c()                                                                                                                                                                                                                                                                                                                          |
 |     020     | You have chosen an(some) invalid method(s)                                                            | c("","corr","rf","lasso","no_reduction") or simply TRUE/FALSE                                                                                                                                                                                                                                                                                                        |
