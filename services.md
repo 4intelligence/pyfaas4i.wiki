@@ -10,7 +10,7 @@ It will provide the user with the login steps to use PyFaaS for modelling.
 
 ### **Examples**
 ```python
-from pyfaas.faas import login
+from pyfaas4i.faas import login
 login()
 ```
 By default, the login function will wait 90 seconds for authentication. If you wish to adjust the wait time, it is possible to change the parameter using a numeric value for **sleep_time**.
