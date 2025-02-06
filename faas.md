@@ -64,12 +64,25 @@ Sends a request to 4intelligence's Forecast as a Service (FaaS) validation API.
     - allowdrift (Optional): if True, drift terms are considered in arima models; A logical parameter: True or False (Default: True).
         - Can be set to True or False.
 
-    - user_model (Optional): defines one or more models that should be included in the available models. Besides these variables, any variable that is added to regular modeling will also be in the models created from user_model. It is also possible to include a lagged variable (if defined in lags) among the variables in user_model.
+    - allowoutliers (Optional): if True, the inclusion of outlier variables in models is allowed (Default: True).
+        - Can be set to True or False.
 
 
 - **project_name: str**
 
     Name of the project defined by the user, that should be at most 50 characters long
+
+- **user_model: dict**
+
+    The definition of a model (or more than one) that user wants to see among the ARIMA models available in the plataform. The user can set the variables it wants in the model, the ARIMA order and the variables constraints.
+    By default, the `user_model` parameter is an empty dictionary, to define a user model it is necessary to create a dictionary in wich the keys are the response variable names and the values are lists of specifications, as described below.
+    Each user model may contain the following parameters:
+    - **vars**: A list with the names of the explanatory variables the user wants in the customized model;
+    - **order** (Optional): A list with the ARIMA order [p, d, q] of the customized model. Such list should always be of length 3, but the user can define as 'None' the ARIMA terms that should be estimated freely, for example [None, 1, None] indicates that the ARIMA should be differenced, but `p` and `q` are free to be optimized. Users have the flexibility to specify all `p`, `d` and `q`, only `d` (in this case, `p` and `q` should be set to None) or only `p` and `q` (in this case, `d` should be set to None);
+    - **constraints** (Optional): A dictionary with the variables (as keys) and constraints that the user wish to impose in the coefficients of this model. It is possible to set a specific value or a range of values, for 1 or more variables in vars;
+        - At least one variable set on `vars` must be free of constraints.
+        - It is also possible to add constraints to the intercept, which should be defined as the other variables, matching the name `intercept`;
+        - If a constraint such as greater than 0 is needed, it can be defined as [0, inf], similarly, for constraints that are less than 0, the format is [-inf, 0].
 
 **Returns**: 
     API return code, and errors and/or warnings if any were found.
@@ -77,7 +90,7 @@ Sends a request to 4intelligence's Forecast as a Service (FaaS) validation API.
 
 
 ## faas.run_models()
-**function <span style="color:orange">run_models</span>.(data_list, date_variable, date_format, model_spec, project_name, skip_validation= False)**
+**function <span style="color:orange">run_models</span>.(data_list, date_variable, date_format, model_spec, project_name)**
 
 Sends a request to 4intelligence's Forecast as a Service (FaaS) for modeling.
 
@@ -138,13 +151,24 @@ Sends a request to 4intelligence's Forecast as a Service (FaaS) for modeling.
     - allowdrift (Optional): if True, drift terms are considered in arima models;
         - Can be set to True or False.
 
+    - allowoutliers (Optional): if True, the inclusion of outlier variables in models is allowed (Default: True).
+        - Can be set to True or False.
+
 - **project_name: str**
 
     Name of the project defined by the user, that should be at most 50 characters long
 
-- **skip_validation: bool**
+- **user_model: dict**
 
-    If the validation step should be bypassed
+    The definition of a model (or more than one) that user wants to see among the ARIMA models available in the plataform. The user can set the variables it wants in the model, the ARIMA order and the variables constraints.
+    By default, the `user_model` parameter is an empty dictionary, to define a user model it is necessary to create a dictionary in wich the keys are the response variable names and the values are lists of specifications, as described below.
+    Each user model may contain the following parameters:
+    - **vars**: A list with the names of the explanatory variables the user wants in the customized model;
+    - **order** (Optional): A list with the ARIMA order [p, d, q] of the customized model. Such list should always be of length 3, but the user can define as 'None' the ARIMA terms that should be estimated freely, for example [None, 1, None] indicates that the ARIMA should be differenced, but p and q are free to be optimized;
+    - **constraints** (Optional): A dictionary with the variables (as keys) and constraints that the user wish to impose in the coefficients of this model. It is possible to set a specific value or a range of values, for 1 or more variables in vars;
+        - At least one variable set on `vars` must be free of constraints.
+        - It is also possible to add constraints to the intercept, which should be defined as the other variables, matching the name `intercept`;
+        - If a constraint such as greater than 0 is needed, it can be defined as [0, inf], similarly, for constraints that are less than 0, the format is [-inf, 0].
 
 **Returns**: 
     API return code, and errors and/or warnings if any were found.
@@ -191,6 +215,11 @@ The following table provides the meaning of each error code returned when callin
 |     030     | Multiple data frequency       | Datasets in data_list contain more than 1 frequency                                                                                                                                                                                                    |
 |     031     | Exclusion with single element       | At least one group of exclusion contain only one element     
 |     032     | Invalid prefix for variable name ('d4i_' or 'do_') | At least one variable name in datasets of data_list start with 'd4i_' or 'do_' |                                                                                                                                                                                           |
+|     033     | Your object has invalid length | List (python) or vector (R) empty or with 3 positions (p, d, q) |                                                                                                                                                                                           |
+|     034     | Your ARIMA order is invalid | You must provide a valid ARIMA order. Elements can be None/NA or positive integers. If `p` is None/NA then `q` must also be None/NA, and vice versa |                                                                                                                                                                                           |
+|     035     | All dependent variables have constraints | You must leave at least one dependent variable without constraint |                                                                                                                                                                                           |
+|     036     | You have set a constraint for a non existant variable | All constraints must reference a variable in `vars` |                                                                                                                                                                                           |
+|     037     | You have set invalid constraints | All constraints must be vectors with one or two values. The values must be numeric (allowing -inf and inf) and in case of a range, the first value should be smaller than the second |                                                                                                                                                                                           |
 
 ## Validation Warning Table
 
